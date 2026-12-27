@@ -3,7 +3,7 @@ form{display:grid;gap:20px}
 h1{font-size:36px}
 form p,.hint{color:var(--dim)}
 label{display:grid;gap:8px;font-weight:600}
-input:not([type=checkbox]),textarea{width:100%;font-size:17px;font-weight:400;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#1a1714;resize:vertical}
+input:not([type=checkbox]),textarea{width:100%;font-size:17px;font-weight:400;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;resize:vertical}
 input[type=file]{padding:12px;color:var(--dim)}
 .tick{display:flex;align-items:center;gap:12px;font-weight:400;min-height:44px}
 .tick input{width:22px;height:22px;accent-color:var(--hot)}
@@ -12,12 +12,12 @@ input[type=file]{padding:12px;color:var(--dim)}
 ol{list-style:none;padding:0}
 #rows li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
 #rows .pick{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer}
-#rows img{width:45px;height:80px;object-fit:cover;border-radius:8px;background:#1b1815;flex:none}
+#rows img{width:45px;height:80px;object-fit:cover;border-radius:8px;background:#b9dbfb;flex:none}
 #rows b{display:block;font-weight:600;line-height:1.25}
 #rows small{color:var(--dim)}
 #rows .up{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;flex:none}
 #rows li:first-child .up{visibility:hidden}
 .plain{background:none;border:0;color:var(--dim);text-decoration:underline;text-underline-offset:4px;min-height:48px;cursor:pointer;justify-self:start}
-.danger{color:#ff8f80}
+.danger{color:#b3261e}
 button:disabled{opacity:.5;cursor:default}
-#msg:not(:empty){position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:588px;margin:auto;padding:16px 20px;border-radius:16px;background:var(--ink);color:#14110e;font-weight:550}
+#msg:not(:empty){position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:588px;margin:auto;padding:16px 20px;border-radius:16px;background:var(--ink);color:#fff;font-weight:550}

@@ -14,26 +14,15 @@ function media(it) {
 const { items: all } = await (await fetch('data.json', { cache: 'no-cache' })).json();
 const items = all.filter(i => !i.hidden);
 const sheet = $('#sheet');
-const glow = it => { $('#glow').src = safe(it.cover); };
 
-function drawHero(it) {
-  const frame = el('button', { className: 'frame', onclick: () => open(it) }, media(it));
-  frame.setAttribute('aria-label', 'Open ' + it.title);
-  if (it.focus != null) frame.style.setProperty('--focus', it.focus + '%');
-  const first = it.links[0];
-  $('#hero').replaceChildren(frame, el('div', { className: 'say' },
-    el('h1', { textContent: it.title }), el('p', { textContent: it.line }),
-    first ? el('a', { className: 'go', href: safe(first.url), textContent: first.label }) : ''));
-  glow(it);
-}
-
-function drawGrid(list) {
-  $('#grid').replaceChildren(...list.map(it => {
-    const pic = el('span', { className: 'pic' }, el('img', { className: 'media', src: safe(it.cover), alt: '', loading: 'lazy', decoding: 'async' }));
-    const a = el('a', { className: 'tile', href: '#' + it.id }, pic, el('b', { textContent: it.title }));
-    a.onclick = e => { e.preventDefault(); open(it, pic); };
-    return a;
-  }));
+// The newest guide gets the big button; every other guide is one line in the list.
+function draw([first, ...rest]) {
+  const title = el('a', { href: '#' + first.id, textContent: first.title, onclick: e => { e.preventDefault(); open(first); } });
+  const link = first.links[0];
+  $('#lead').replaceChildren(el('h2', {}, title), el('p', { textContent: first.line }),
+    link ? el('a', { className: 'go', href: safe(link.url), textContent: link.label }) : '');
+  $('#list').replaceChildren(...rest.map(it =>
+    el('a', { className: 'row', href: '#' + it.id, textContent: it.title, onclick: e => { e.preventDefault(); open(it); } })));
 }
 
 function fill(it) {
@@ -49,16 +38,11 @@ function fill(it) {
     el('div', { className: 'quiet' }, it.reel ? el('a', { href: safe(it.reel), textContent: 'Watch the reel' }) : '', copy)));
 }
 
-function show(it, from) {
-  const go = () => { fill(it); glow(it); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
-  if (!from || calm || !document.startViewTransition) return go();
-  from.style.viewTransitionName = 'cover';
-  document.startViewTransition(() => { from.style.viewTransitionName = ''; go(); sheet.querySelector('.top').style.viewTransitionName = 'cover'; });
-}
-function hide() { if (sheet.open) sheet.close(); sheet.replaceChildren(); glow(items[0]); }
+function show(it) { fill(it); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
+function hide() { if (sheet.open) sheet.close(); sheet.replaceChildren(); }
 
 // Each guide has its own address (#offline), so a DM can open it directly and Back closes it.
-function open(it, from) { history.pushState({ in: 1 }, '', '#' + it.id); show(it, from); }
+function open(it) { history.pushState({ in: 1 }, '', '#' + it.id); show(it); }
 function route() {
   const it = items.find(i => i.id === decodeURIComponent(location.hash.slice(1)).toLowerCase());
   it ? show(it) : hide();
@@ -67,22 +51,8 @@ addEventListener('popstate', route);
 sheet.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
 sheet.addEventListener('click', e => { if (e.target === sheet) history.back(); });
 
-const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-$('#q').addEventListener('input', e => {
-  const raw = e.target.value.trim(), q = norm(raw);
-  const hit = items.filter(i => !q || norm(i.word + ' ' + i.title + ' ' + i.line).includes(q));
-  drawGrid(q ? hit : items.slice(1));   // the newest one is already the big one on top
-  $('#none').hidden = hit.length > 0;
-  $('#none').textContent = hit.length ? '' : `Nothing for "${raw}" yet. Clear the box to see every guide.`;
-});
-$('#q').addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const q = norm(e.target.value), it = items.find(i => norm(i.word) === q);
-  if (it) { e.preventDefault(); e.target.blur(); open(it); }
-});
-
 if (items.length) {
-  drawHero(items[0]); drawGrid(items.slice(1));
+  draw(items);
   if (location.hash) {               // opened straight on a guide: put the home page behind it
     const h = location.hash; history.replaceState(null, '', location.pathname); 
     const it = items.find(i => '#' + i.id === h.toLowerCase()); if (it) open(it);
