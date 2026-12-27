@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Edit my guides</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><p class="name">My guides</p><a href="../">See the website</a></header>
+<main>
+  <form id="login" hidden>
+    <h1>Unlock editing</h1>
+    <p>Paste your GitHub key once. It stays on this phone and is sent only to GitHub.</p>
+    <label>GitHub key<input id="key" type="password" autocomplete="off" required></label>
+    <label class="tick"><input id="keep" type="checkbox" checked> Remember on this phone</label>
+    <button class="go">Unlock</button>
+  </form>
+  <section id="list" hidden>
+    <button class="go" id="add" type="button">Add a guide</button>
+    <p class="hint">The first one is the big guide at the top of your website.</p>
+    <ol id="rows"></ol>
+    <button class="plain" id="out" type="button">Lock this phone</button>
+  </section>
+  <form id="edit" hidden>
+    <h1 id="edit-title"></h1>
+    <label>Title<input name="title" required maxlength="60"></label>
+    <label>One line about it<textarea name="line" rows="2" required maxlength="140"></textarea></label>
+    <label>Comment word<input name="word" required maxlength="24" autocapitalize="characters"></label>
+    <label>Cover picture<input name="cover" type="file" accept="image/*"></label>
+    <img id="peek" alt="Cover preview" hidden>
+    <label>Guide file (PDF)<input name="file" type="file" accept="application/pdf"></label>
+    <label>Or a link to it<input name="url" type="text" inputmode="url" placeholder="https://"></label>
+    <label>Button text<input name="label" required maxlength="40"></label>
+    <label>Instagram reel link<input name="reel" type="url" placeholder="https://www.instagram.com/reel/..."></label>
+    <label class="tick"><input name="hidden" type="checkbox"> Hide from the website</label>
+    <button class="go">Publish</button>
+    <button class="go alt" id="cancel" type="button">Cancel</button>
+    <button class="plain danger" id="del" type="button">Remove this guide</button>
+  </form>
+</main>
+<p id="msg" role="status"></p>
+<script src="admin.js" type="module"></script>
+</body>
+</html>

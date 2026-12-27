@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Shantanu Bose: free guides from my reels</title>
+<meta name="description" content="Every free guide, prompt and tool from Shantanu Bose's reels, in one place.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="Free guides from my reels">
+<meta property="og:description" content="Saw it in a reel? The guide is here.">
+<meta property="og:image" content="https://iamshantanubose.github.io/covers/offline.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<img id="glow" alt="" aria-hidden="true">
+<header><p class="name">Shantanu Bose</p><a href="https://www.instagram.com/iamshantanubose/" rel="noopener">Instagram</a></header>
+<main>
+  <section id="hero" aria-label="Newest guide"></section>
+  <section id="wall">
+    <div class="find">
+      <label for="q">Which reel did you come from?</label>
+      <input id="q" type="search" placeholder="Type its word, like CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+    </div>
+    <div id="grid"></div>
+    <p id="none" role="status" hidden></p>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<noscript><p>Please turn on JavaScript, or find me on <a href="https://www.instagram.com/iamshantanubose/">Instagram</a>.</p></noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>
