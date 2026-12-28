@@ -13,7 +13,7 @@ function media(it) {
 
 const { items: all } = await (await fetch('data.json', { cache: 'no-cache' })).json();
 const items = all.filter(i => !i.hidden);
-const sheet = $('#sheet');
+const sheet = $('#sheet'), home = $('#home');
 
 // The newest guide gets the big button; every other guide is one line in the list.
 function draw([first, ...rest]) {
@@ -39,8 +39,9 @@ function fill(it) {
     el('div', { className: 'quiet' }, it.reel ? el('a', { href: safe(it.reel), textContent: 'Watch the reel' }) : '', copy)));
 }
 
-function show(it) { fill(it); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
-function hide() { if (sheet.open) sheet.close(); sheet.replaceChildren(); }
+// Not a modal: the channel bar above the guide has to stay tappable, so only the home page is switched off.
+function show(it) { fill(it); if (!sheet.open) sheet.show(); home.inert = true; sheet.scrollTop = 0; }
+function hide() { home.inert = false; if (sheet.open) sheet.close(); sheet.replaceChildren(); }
 
 // Each guide has its own address (#offline), so a DM can open it directly and Back closes it.
 function open(it) { history.pushState({ in: 1 }, '', '#' + it.id); show(it); }
@@ -49,8 +50,8 @@ function route() {
   it ? show(it) : hide();
 }
 addEventListener('popstate', route);
-sheet.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
-sheet.addEventListener('click', e => { if (e.target === sheet) history.back(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) history.back(); });
+addEventListener('click', e => { if (sheet.open && (e.target === document.body || e.target === document.documentElement)) history.back(); });
 
 if (items.length) {
   draw(items);

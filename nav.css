@@ -1,0 +1,15 @@
+/* The channel bar. The same on every page: copy <header id="bar"> from index.html and link this file last. */
+:root{--bar:calc(52px + env(safe-area-inset-top))}
+html{scroll-padding-top:calc(var(--bar) + 12px)}
+body{padding-top:var(--bar)}
+#bar{position:fixed;z-index:10;top:0;left:0;right:0;height:var(--bar);max-width:none;margin:0;padding:env(safe-area-inset-top) 20px 0;display:flex;justify-content:space-between;align-items:center;background:#5fa8f5;color:#0a1a33;font-size:16px;line-height:1.4}
+#bar a{display:flex;align-items:center;min-height:44px;padding:0;font-size:inherit;font-weight:650;text-decoration:none}
+#social{display:flex;margin-left:-11px}
+#social a{justify-content:center;width:min(44px,11.6vw);height:44px;transition:transform .16s ease-out}
+#social a:active{transform:scale(.9)}
+#social svg{width:22px;height:22px;fill:currentColor}
+@media (max-width:599px){#brand{display:none!important}}
+@media (min-width:600px){#social{margin:0 20px 0 auto}}
+@media (min-width:1000px){:root{--bar:72px}#bar{padding-inline:56px;font-size:20px}}
+@media (hover:hover){#social a:hover{transform:translateY(-2px)}#brand:hover,#contact:hover{text-decoration:underline!important;text-underline-offset:5px;text-decoration-thickness:2px}}
+@media (prefers-reduced-motion:reduce){#bar *{transition:none!important}}
