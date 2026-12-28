@@ -20,7 +20,8 @@ function draw([first, ...rest]) {
   const title = el('a', { href: '#' + first.id, textContent: first.title, onclick: e => { e.preventDefault(); open(first); } });
   const link = first.links[0];
   $('#lead').replaceChildren(el('h2', {}, title), el('p', { textContent: first.line }),
-    link ? el('a', { className: 'go', href: safe(link.url), textContent: link.label }) : '');
+    first.links.length > 2 ? el('a', { className: 'go', href: '#' + first.id, textContent: `See all ${first.links.length} links`, onclick: e => { e.preventDefault(); open(first); } })
+      : link ? el('a', { className: 'go', href: safe(link.url), textContent: link.label }) : '');
   $('#list').replaceChildren(...rest.map(it =>
     el('a', { className: 'row', href: '#' + it.id, textContent: it.title, onclick: e => { e.preventDefault(); open(it); } })));
 }
