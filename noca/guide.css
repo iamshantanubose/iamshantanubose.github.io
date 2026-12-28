@@ -1,0 +1,59 @@
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--sky:#5fa8f5;--bg:#e6f2fe;--ink:#0a1a33;--dim:#334b6d;--line:#0a1a3326;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Bricolage,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),#b9dbfb 620px,var(--bg) 1000px) no-repeat;-webkit-font-smoothing:antialiased}
+a{color:inherit;font-weight:650;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+main{max-width:860px;margin:auto;padding-inline:20px}
+.tools{display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+.tools a,.tools button{min-height:44px;display:flex;align-items:center;background:none;border:0;padding:0;font-size:17px;font-weight:650;text-decoration:none}
+h1,h2{font-weight:780;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(54px,15vw,112px);color:#fff;letter-spacing:-.05em;line-height:.92}
+h2{font-size:clamp(34px,8.5vw,52px)}
+h2 i{font-style:normal;color:#1f6fc9;margin-right:.12em}
+h3{font-size:20px;font-weight:720;letter-spacing:-.015em;line-height:1.25;margin-top:34px}
+p{margin-top:12px;max-width:62ch;text-wrap:pretty}
+b{font-weight:720}
+.hero{display:grid;gap:28px;padding-top:28px}
+.hero img{width:min(62vw,260px);height:auto;border-radius:22px;box-shadow:0 18px 44px #0a1a3340;justify-self:center}
+.big{font-size:clamp(21px,5.4vw,27px);line-height:1.28;font-weight:550;margin-top:20px}
+section+section{margin-top:84px}
+dl{margin-top:18px}
+dl div{display:grid;grid-template-columns:1fr;gap:2px;padding:14px 0;border-top:2px solid var(--line)}
+dt{font-weight:720}
+pre{position:relative;margin-top:12px;background:var(--ink);color:#e9f3ff;border-radius:16px;padding:58px 18px 18px;font:500 15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none}
+pre code{display:block;padding-left:1.4em;text-indent:-1.4em}
+code{font:600 .88em ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{font:inherit}
+pre button{position:absolute;top:6px;right:6px;min-width:84px;min-height:44px;border:0;border-radius:11px;background:#ffffff1f;color:#fff;font:650 16px/1 Bricolage,system-ui,sans-serif;transition:background .16s ease-out,transform .16s ease-out}
+pre button:active,.go:active{transform:scale(.97)}
+pre button.ok{background:#9fd0ff;color:var(--ink)}
+.see{color:var(--dim)}
+.see b{color:var(--ink)}
+.note{margin-top:28px;background:#fff;border-radius:16px;padding:18px 20px;max-width:none}
+.tabs{display:flex;gap:6px;margin-top:22px;padding:6px;border-radius:18px;background:#0a1a3314}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:13px;background:none;font-weight:680;font-size:18px;transition:background .16s ease-out}
+.tabs [aria-selected=true]{background:var(--ink);color:#fff}
+details{border-top:2px solid var(--line)}
+section h2+details{margin-top:20px}
+summary{min-height:56px;padding:15px 34px 15px 0;font-weight:680;font-size:19px;line-height:1.3;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;font-weight:500}
+details[open] summary::after{content:"\2212"}
+details[open]{padding-bottom:22px}
+details p:first-of-type{margin-top:0}
+footer{margin-top:84px;padding-bottom:calc(40px + env(safe-area-inset-bottom));color:var(--dim);font-size:16px}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:24px;border-radius:16px;background:var(--ink);color:#fff;font-size:19px;text-decoration:none;transition:transform .16s ease-out}
+@media (min-width:760px){
+  .hero{grid-template-columns:1fr 250px;align-items:center;gap:48px;padding-top:36px}
+  .hero img{width:250px}
+  .phone{display:none}
+  dl div{grid-template-columns:130px 1fr}
+  pre{padding:18px 112px 18px 22px}
+  .go{display:inline-flex;padding:0 28px}
+}
+@media (hover:hover){pre button:not(.ok):hover{background:#ffffff38}.tools a:hover,.tools button:hover{text-decoration:underline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

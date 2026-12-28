@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>NOCA setup guide: a free AI that uses a computer for you</title>
+<meta name="description" content="Set up NVIDIA's free, open-source NOCA on a Mac in four steps. Copy each command, connect Gemini, ChatGPT or Claude, and give it a task.">
+<meta name="theme-color" content="#5fa8f5">
+<meta property="og:title" content="NOCA setup guide">
+<meta property="og:description" content="Four steps to a free AI that uses a computer for you.">
+<meta property="og:image" content="https://iamshantanubose.github.io/covers/noca.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<header id="bar">
+  <a id="brand" href="/">Free AI guides</a>
+  <nav id="social" aria-label="My channels">
+    <a href="https://www.instagram.com/iamshantanubose/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://www.youtube.com/@iamshantanubose" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a href="https://x.com/iamshantanubose" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://www.threads.com/@iamshantanubose" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+    <a href="https://www.facebook.com/iamshantanubose" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/iamshantanubose/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </nav>
+  <a id="contact" href="https://ig.me/m/iamshantanubose" rel="noopener">Contact</a>
+</header>
+<main>
+<div class="tools"><a href="../">All free guides</a><button type="button" id="share">Copy link</button></div>
+<section class="hero">
+  <div>
+    <h1>Set up NOCA</h1>
+    <p class="big">It's a free tool from NVIDIA. You type a task, and an AI does it on a separate computer screen while you watch.</p>
+    <p class="phone">On your phone? Copy the link and open it on your Mac. The commands have to run there.</p>
+  </div>
+  <img src="../covers/noca.jpg" alt="Three windows working at once: trains, flights and movies, from the NOCA reel" width="720" height="1280">
+</section>
+
+<section>
+  <h2>Check these first</h2>
+  <dl>
+    <div><dt>Computer</dt><dd>A Mac with an Apple chip (M1 or newer). On Linux or Windows, use <a href="https://github.com/NVIDIA/NOCA">NVIDIA's own steps</a>. Windows also needs a second computer running Ubuntu.</dd></div>
+    <div><dt>Space</dt><dd>NOCA builds a second desktop inside your Mac. It's set to use 8 GB of memory and up to 40 GB of disk, so an 8 GB Mac isn't enough.</dd></div>
+    <div><dt>Homebrew</dt><dd>The free installer used in step 1. Get it from <a href="https://brew.sh">brew.sh</a>.</dd></div>
+    <div><dt>Money</dt><dd>NOCA is free. The AI engine you connect may charge you for each task.</dd></div>
+  </dl>
+  <p class="note"><b>NVIDIA calls NOCA an experimental toolkit for researchers.</b> Expect a few rough edges. If you've never used Terminal, ask a friend who has to sit with you.</p>
+</section>
+
+<section id="s1">
+  <h2><i>1</i> Install the tools</h2>
+  <p>Open <b>Terminal</b> on your Mac. Copy one box at a time, paste it, press Enter, and wait for it to finish. Keep this same window open until the end.</p>
+  <h3>Switch to Bash</h3>
+  <pre>bash</pre>
+  <h3>Install four helper apps</h3>
+  <pre>brew install docker colima cosign
+brew install --cask multipass</pre>
+  <h3>Start the engine NOCA runs on</h3>
+  <pre>colima start
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"</pre>
+  <h3>Check that both helpers answer</h3>
+  <pre>docker info
+multipass list</pre>
+  <p class="see">You should see a <b>Server</b> section, then <b>No instances found.</b></p>
+  <h3>Install NOCA</h3>
+  <pre>NOCA_TAG=v0.0.2
+curl -fsSL "https://github.com/NVIDIA/NOCA/releases/download/$NOCA_TAG/install.sh" | NOCA_INSTALL_VERSION="$NOCA_TAG" sh
+export PATH="$HOME/.local/bin:$PATH"
+noca version</pre>
+  <p class="see">You should see <b>noca 0.0.2</b>.</p>
+  <h3>Start NOCA</h3>
+  <pre>noca gateway start
+noca gateway status</pre>
+  <p class="see">You should see <b>connected</b>.</p>
+</section>
+
+<section id="s2">
+  <h2><i>2</i> Add your AI engine</h2>
+  <p>NOCA has no brain of its own. It borrows one through an API key, which is a private password for apps. A ChatGPT Plus, Claude Pro or Gemini subscription doesn't include one.</p>
+  <div class="tabs" role="tablist" aria-label="Choose an AI engine">
+    <button role="tab" id="t-gemini" aria-controls="gemini" aria-selected="true">Gemini</button>
+    <button role="tab" id="t-openai" aria-controls="openai" aria-selected="false" tabindex="-1">ChatGPT</button>
+    <button role="tab" id="t-claude" aria-controls="claude" aria-selected="false" tabindex="-1">Claude</button>
+  </div>
+
+  <div role="tabpanel" id="gemini" aria-labelledby="t-gemini">
+    <p><b>Start here if you don't want to pay.</b> Gemini 3.8 Flash has a free tier with limits, so a long task may stop halfway. Google can use what you send on the free tier to improve its products.</p>
+    <p><a href="https://aistudio.google.com/apikey">Create a Gemini key</a></p>
+    <h3>Paste your key</h3>
+    <p>Run this, paste the key and press Enter. The key stays hidden while you paste.</p>
+    <pre>read -r -s -p 'Gemini API key: ' GEMINI_API_KEY</pre>
+    <h3>Connect it to NOCA</h3>
+    <pre>export GEMINI_API_KEY
+noca router provider create --name my-ai --type openai --base-url https://generativelanguage.googleapis.com/v1beta/openai --api-key-env GEMINI_API_KEY --from-existing
+noca router route add --alias noca/planning --provider my-ai --model gemini-3.8-flash --timeout 600
+noca router route add --alias noca/general --provider my-ai --model gemini-3.8-flash --timeout 600</pre>
+  </div>
+
+  <div role="tabpanel" id="openai" aria-labelledby="t-openai" hidden>
+    <p>GPT-6.2 Sol costs $2 per million tokens in and $10 per million out. A token is a small piece of text. <a href="https://platform.openai.com/settings/organization/limits">Set a spending limit</a> before your first task.</p>
+    <p><a href="https://platform.openai.com/api-keys">Create an OpenAI key</a></p>
+    <h3>Paste your key</h3>
+    <p>Run this, paste the key and press Enter. The key stays hidden while you paste.</p>
+    <pre>read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY</pre>
+    <h3>Connect it to NOCA</h3>
+    <pre>export OPENAI_API_KEY
+noca router provider create --name my-ai --type openai --from-existing
+noca router route add --alias noca/planning --provider my-ai --model gpt-6.2-sol --timeout 600
+noca router route add --alias noca/general --provider my-ai --model gpt-6.2-sol --timeout 600</pre>
+  </div>
+
+  <div role="tabpanel" id="claude" aria-labelledby="t-claude" hidden>
+    <p>Claude Sonnet 5.6 costs $2 per million tokens in and $10 per million out. A token is a small piece of text. <a href="https://platform.claude.com/spending/spend-limits">Set a spending limit</a> before your first task.</p>
+    <p><a href="https://platform.claude.com/keys/api-keys">Create a Claude key</a></p>
+    <h3>Paste your key</h3>
+    <p>Run this, paste the key and press Enter. The key stays hidden while you paste.</p>
+    <pre>read -r -s -p 'Claude API key: ' ANTHROPIC_API_KEY</pre>
+    <h3>Connect it to NOCA</h3>
+    <pre>export ANTHROPIC_API_KEY
+noca router provider create --name my-ai --type anthropic --from-existing
+noca router route add --alias noca/planning --provider my-ai --model claude-sonnet-5-6 --timeout 600
+noca router route add --alias noca/general --provider my-ai --model claude-sonnet-5-6 --timeout 600</pre>
+  </div>
+
+  <h3>Switch the engine on</h3>
+  <pre>noca router start
+noca router status</pre>
+  <p class="see">You should see <b>Status: running</b>.</p>
+  <p class="note"><b>Never share your key.</b> Anyone who has it can spend your money. Don't post it, and don't show it in a screenshot.</p>
+</section>
+
+<section id="s3">
+  <h2><i>3</i> Start a desktop</h2>
+  <p>This is the separate computer the AI will use. It can't click around on your Mac's own screen.</p>
+  <h3>Build the desktop</h3>
+  <p>The first time is slow, because it downloads and sets up a full Ubuntu computer.</p>
+  <pre>noca vm create --service-tag "$NOCA_TAG"
+noca vm list</pre>
+  <p class="see">You should see a <b>View desktop</b> link. Open it in your browser and leave it open. That's where you'll watch the AI work.</p>
+  <h3>Type the desktop's name</h3>
+  <p>Copy the name from the list above, run this, paste the name and press Enter.</p>
+  <pre>read -r -p 'Desktop name: ' TARGET_VM</pre>
+  <h3>Check the desktop is ready</h3>
+  <pre>noca vm test "$TARGET_VM"
+noca vm services status "$TARGET_VM"</pre>
+  <h3>Create the AI worker</h3>
+  <p>If it offers to link a desktop, say no. The next box does that.</p>
+  <pre>noca sandbox create --name my-noca --base-tag "$NOCA_TAG" --pull-policy always</pre>
+  <h3>Connect the worker to the desktop</h3>
+  <pre>noca sandbox link my-noca "$TARGET_VM"
+noca router probe my-noca</pre>
+  <p class="see">If the last check passes, setup is done.</p>
+</section>
+
+<section id="s4">
+  <h2><i>4</i> Give it a task</h2>
+  <h3>Try a safe one first</h3>
+  <p>This only asks the AI to look at the screen and tell you what it sees.</p>
+  <pre>noca task start my-noca --task-id first-look --query 'Take a screenshot of the current desktop and describe what is visible. Do not open anything or change any files.'</pre>
+  <h3>See how it's going</h3>
+  <pre>noca task status my-noca --task-id first-look</pre>
+  <p class="see">Run it again until it says <b>completed</b>.</p>
+  <h3>Read the answer</h3>
+  <pre>noca task result my-noca --task-id first-look</pre>
+  <h3>Compare flights, like in the reel</h3>
+  <p>Every new task needs a new <code>--task-id</code>. Change the cities and the date to yours.</p>
+  <pre>noca task start my-noca --task-id delhi-flight --query 'Open the browser and compare flights from Hyderabad to New Delhi for next Friday. Tell me the three cheapest, with airline, time and price. Do not log in, book or pay.'</pre>
+
+  <h3>If it stops and waits for you</h3>
+  <p>NOCA can ask for your permission before it acts. See what it wants:</p>
+  <pre>noca task feedback list my-noca --task-id delhi-flight</pre>
+  <p>If you're happy with it, copy the request ID, run this and paste the ID:</p>
+  <pre>read -r -p 'Request ID: ' REQUEST_ID</pre>
+  <p>Then approve it and let the task carry on:</p>
+  <pre>noca task respond my-noca --task-id delhi-flight --request-id "$REQUEST_ID" --decision approve
+noca task start my-noca --task-id delhi-flight</pre>
+  <p>To refuse, change <code>approve</code> to <code>deny</code>.</p>
+  <h3>Stop a task</h3>
+  <pre>noca task stop my-noca --task-id delhi-flight</pre>
+  <p class="note"><b>Keep the last click for yourself.</b> Don't log in to your bank, email or IRCTC on that desktop, and don't save a card there. Let it search and compare. You check the result, then you pay.</p>
+</section>
+
+<section>
+  <h2>If something goes wrong</h2>
+  <details><summary>It says "noca: command not found"</summary><p>Tell this window where NOCA lives:</p><pre>export PATH="$HOME/.local/bin:$PATH"</pre></details>
+  <details><summary>It can't connect to Docker</summary><p>The engine is off, or this window has lost it:</p><pre>colima start
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"</pre></details>
+  <details><summary>I closed Terminal or restarted my Mac</summary><p>Open Terminal and run this. Next, paste your key again with the first box in step 2 and run its <code>export</code> line. Then run <b>Switch the engine on</b>.</p><pre>bash</pre><pre>export PATH="$HOME/.local/bin:$PATH"
+colima start
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+noca gateway start</pre><p>After a restart the desktop may be off. Find its name, then switch it on, putting that name in place of <code>NAME</code>:</p><pre>multipass list</pre><pre>multipass start NAME</pre><p>To see it again:</p><pre>noca vm dashboard</pre></details>
+  <details><summary>The task fails straight away</summary><p>Look at what happened. A wrong key, an empty balance or a free limit usually shows up here.</p><pre>noca task events my-noca --task-id first-look --limit 100</pre></details>
+  <details><summary>I want to remove it all</summary><p>This permanently deletes the AI worker and its desktop, with every file on it. Save anything you need first.</p><pre>noca sandbox destroy my-noca</pre><pre>read -r -p 'Desktop name: ' TARGET_VM</pre><pre>noca vm destroy "$TARGET_VM"</pre><p>A hidden master copy stays in Multipass as <code>noca-vm-base</code>.</p></details>
+</section>
+
+<footer>
+  <p>Written for NOCA 0.0.2. Commands and prices checked on 28 December 2026. The NOCA install and engine setup commands were run on a Mac, without a real API key. The rest follows <a href="https://github.com/NVIDIA/NOCA">NVIDIA's guide</a> and hasn't been run from start to finish.</p>
+  <p>NOCA is NVIDIA's work, free under the Apache 2.0 licence. This guide isn't from NVIDIA.</p>
+  <a class="go" href="https://www.instagram.com/iamshantanubose/">Follow for the next guide</a>
+</footer>
+</main>
+<script src="guide.js" type="module"></script>
+</body>
+</html>
