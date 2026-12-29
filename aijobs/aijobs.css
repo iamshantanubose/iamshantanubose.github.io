@@ -1,0 +1,33 @@
+/* Three streams, three shades of the same blue */
+.streams{margin:26px -20px 0}
+.stream{padding:30px 20px 32px;background:#cde5fd}
+.stream.model{background:#8fc4fa}
+.stream.infra{background:var(--ink);color:#fff}
+.stream .n{margin:0 0 4px;font-weight:680}
+.stream h3{margin:0;font-size:clamp(32px,8.5vw,40px);font-weight:780;letter-spacing:-.035em;line-height:1.05}
+.stream .big{margin-top:10px}
+.stream dl div{grid-template-columns:1fr;border-color:#0a1a3330}
+.stream.infra dl div{border-color:#ffffff3d}
+.stream.infra .go{background:#fff;color:var(--ink)}
+.stream.infra :focus-visible{outline-color:#fff}
+.tabs{scroll-margin-top:76px}
+.role{font-size:clamp(28px,7vw,40px);font-weight:780;letter-spacing:-.03em;line-height:1.08;margin-top:34px;text-wrap:balance}
+/* The road: one line, numbered stops, the job at the end */
+.road{list-style:none;padding:0;margin-top:28px;counter-reset:stop}
+.road>li{position:relative;padding:0 0 44px 60px;counter-increment:stop}
+.road>li::before{content:counter(stop);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sky);font-weight:760;z-index:1}
+.road>li::after{content:"";position:absolute;left:17px;top:0;bottom:0;width:6px;background:var(--sky)}
+.road>.end{padding-bottom:0}
+.road>.end::before{content:"\2713";background:var(--ink);color:#fff}
+.road>.end::after{display:none}
+h4{font-size:24px;font-weight:760;letter-spacing:-.02em;line-height:1.2}
+.easy{margin-top:4px;font-size:19px}
+.topics{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.topics li{background:#fff;border-radius:10px;padding:6px 12px;font-weight:600;font-size:17px}
+.end ul{padding-left:1.15em;margin-top:8px;max-width:62ch}
+.end li{margin-top:6px}
+@media (min-width:760px){
+  .streams{margin-inline:0;border-radius:24px;overflow:hidden}
+  .stream{padding:36px 34px}
+  .stream dl div{grid-template-columns:210px 1fr;gap:18px}
+}

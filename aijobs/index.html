@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>AI Jobs Roadmap: how to become an AI engineer in 3 streams</title>
+<meta name="description" content="Three streams of AI engineering: Applied AI, Model and AI Infrastructure. What to learn in order, what to build, and how to move into the job.">
+<meta name="theme-color" content="#5fa8f5">
+<meta property="og:title" content="AI Jobs Roadmap">
+<meta property="og:description" content="Where to start, what to learn, and the full roadmap for 3 kinds of AI jobs.">
+<meta property="og:image" content="https://iamshantanubose.github.io/covers/aijobs.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../noca/guide.css">
+<link rel="stylesheet" href="aijobs.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<header id="bar">
+  <a id="brand" href="/">Free AI guides</a>
+  <nav id="social" aria-label="My channels">
+    <a href="https://www.instagram.com/iamshantanubose/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://www.youtube.com/@iamshantanubose" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a href="https://x.com/iamshantanubose" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://www.threads.com/@iamshantanubose" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+    <a href="https://www.facebook.com/iamshantanubose" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/iamshantanubose/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </nav>
+  <a id="contact" href="https://ig.me/m/iamshantanubose" rel="noopener">Contact</a>
+</header>
+<main>
+<div class="tools"><a href="../">All free guides</a><button type="button" id="share">Copy link</button></div>
+<section class="hero">
+  <div>
+    <h1>AI Jobs Roadmap</h1>
+    <p class="big">AI engineering has three streams. Pick the one that fits you and see the road to that job.</p>
+  </div>
+  <img src="../covers/aijobs.jpg" alt="Cover of the reel: Indian IT jobs over?" width="720" height="1280">
+</section>
+
+<section>
+  <h2><i>1</i> Choose your stream</h2>
+  <p>Think of a food app with an AI support chat. One engineer builds the chat, one teaches the AI, and one keeps it running.</p>
+  <div class="streams">
+  <article class="stream applied">
+    <p class="n">Stream 1</p>
+    <h3>Applied AI</h3>
+    <p class="big">You use a ready AI to build something people need.</p>
+    <dl>
+      <div><dt>In a food app</dt><dd>You build the support chat.</dd></div>
+      <div><dt>Pick this if</dt><dd>You like making apps and seeing people use them.</dd></div>
+      <div><dt>Easier if you come from</dt><dd>Web, app, backend or testing work.</dd></div>
+    </dl>
+    <a class="go" href="#applied" data-go="applied">See this roadmap</a>
+  </article>
+  <article class="stream model">
+    <p class="n">Stream 2</p>
+    <h3>Model</h3>
+    <p class="big">You teach the AI itself, so it gets better at a task.</p>
+    <dl>
+      <div><dt>In a food app</dt><dd>You train the AI to understand "mera order nahi aaya".</dd></div>
+      <div><dt>Pick this if</dt><dd>You like maths and experiments.</dd></div>
+      <div><dt>Easier if you come from</dt><dd>Maths, statistics, data science or research work.</dd></div>
+    </dl>
+    <a class="go" href="#model" data-go="model">See this roadmap</a>
+  </article>
+  <article class="stream infra">
+    <p class="n">Stream 3</p>
+    <h3>AI Infrastructure</h3>
+    <p class="big">You run the computers behind the AI, so it stays fast and affordable.</p>
+    <dl>
+      <div><dt>In a food app</dt><dd>You keep the chat fast when lakhs of people open it.</dd></div>
+      <div><dt>Pick this if</dt><dd>You like systems that keep working under heavy use.</dd></div>
+      <div><dt>Easier if you come from</dt><dd>DevOps, cloud, networking, support or backend work.</dd></div>
+    </dl>
+    <a class="go" href="#infra" data-go="infra">See this roadmap</a>
+  </article>
+  </div>
+  <p class="note"><b>Not sure?</b> Start with Applied AI. It's the closest to normal software work, and you can switch later.</p>
+</section>
+
+<section>
+  <h2><i>2</i> Learn the basics</h2>
+  <p>All three streams start here.</p>
+  <ul class="topics"><li>Python</li><li>Git and GitHub</li><li>SQL and databases</li><li>APIs</li><li>How AI works, in simple words</li></ul>
+  <p class="see">Learn from: <a href="https://cs50.harvard.edu/python/">CS50's Python course</a>, <a href="https://learngitbranching.js.org/">Learn Git Branching</a>, <a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL tutorial</a>, <a href="https://www.elementsofai.com/">Elements of AI</a> (no coding needed)</p>
+</section>
+
+<section>
+  <h2><i>3</i> Follow your road</h2>
+  <div class="tabs" role="tablist" aria-label="Choose a stream">
+    <button role="tab" id="t-applied" aria-controls="applied" aria-selected="true">Applied</button>
+    <button role="tab" id="t-model" aria-controls="model" aria-selected="false" tabindex="-1">Model</button>
+    <button role="tab" id="t-infra" aria-controls="infra" aria-selected="false" tabindex="-1">Infra</button>
+  </div>
+  <div role="tabpanel" id="applied" aria-labelledby="t-applied">
+    <h3 class="role">How to become an Applied AI engineer</h3>
+    <ol class="road">
+      <li>
+        <h4>Work with AI models</h4>
+        <p class="easy">Learn to talk to an AI from your own code.</p>
+        <ul class="topics"><li>Prompts</li><li>Tokens and context window</li><li>Structured output (JSON)</li><li>Streaming</li><li>Errors, speed and cost</li></ul>
+        <p><b>Build:</b> A small app that uses an AI model.</p>
+        <p><b>Check yourself:</b> Can you build an app that still works when the AI is slow or down?</p>
+        <p class="see">Learn from: <a href="https://www.deeplearning.ai/courses/chatgpt-prompt-eng">Prompt engineering</a>, <a href="https://fastapi.tiangolo.com/tutorial/">FastAPI</a></p>
+      </li>
+      <li>
+        <h4>Test AI answers</h4>
+        <p class="easy">Learn to measure if the AI is right, instead of guessing.</p>
+        <ul class="topics"><li>Evals (exams for AI)</li><li>Error analysis</li><li>Test datasets</li><li>AI as a judge</li></ul>
+        <p><b>Build:</b> A test set for your app.</p>
+        <p><b>Check yourself:</b> Can you prove that your new version is better than the old one?</p>
+        <p class="see">Learn from: <a href="https://hamel.dev/blog/posts/evals-faq/">AI evals guide</a></p>
+      </li>
+      <li>
+        <h4>Connect AI to your data</h4>
+        <p class="easy">Make the AI answer from your documents, not from memory.</p>
+        <ul class="topics"><li>Embeddings (search by meaning)</li><li>Vector databases</li><li>Keyword and hybrid search</li><li>Reranking</li><li>RAG</li></ul>
+        <p><b>Build:</b> A question-answering app for real documents.</p>
+        <p><b>Check yourself:</b> Can you tell if a wrong answer came from the search or from the AI?</p>
+        <p class="see">Learn from: <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a>, <a href="https://sbert.net/">Sentence Transformers</a></p>
+      </li>
+      <li>
+        <h4>Build agents</h4>
+        <p class="easy">Let the AI take steps and use tools by itself.</p>
+        <ul class="topics"><li>Tool calling</li><li>MCP (connects AI to tools)</li><li>Workflows and agents</li><li>Memory and context</li><li>Human approval</li></ul>
+        <p><b>Build:</b> An agent that finishes one real task.</p>
+        <p><b>Check yourself:</b> Can you say when an agent is the wrong choice?</p>
+        <p class="see">Learn from: <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, <a href="https://huggingface.co/learn/agents-course/unit0/introduction">Agents course</a></p>
+      </li>
+      <li>
+        <h4>Launch it safely</h4>
+        <p class="easy">Put it in front of real users without nasty surprises.</p>
+        <ul class="topics"><li>Deployment</li><li>Monitoring and tracing</li><li>Prompt injection and security</li><li>Caching and model choice</li><li>Safe releases and rollback</li></ul>
+        <p><b>Build:</b> A live app with monitoring.</p>
+        <p><b>Check yourself:</b> Can you find out why one user got a bad answer yesterday?</p>
+        <p class="see">Learn from: <a href="https://genai.owasp.org/llm-top-10/">OWASP top 10 for LLM apps</a></p>
+      </li>
+      <li>
+        <h4>Solve real problems</h4>
+        <p class="easy">Learn to pick the problem, not only the tool.</p>
+        <ul class="topics"><li>Talking to users</li><li>Choosing the right use case</li><li>Designing for wrong answers</li><li>Measuring time or money saved</li></ul>
+        <p><b>Build:</b> One AI tool that real people use.</p>
+        <p><b>Check yourself:</b> Can you show what changed for the people who use it?</p>
+        <p class="see">Learn from: <a href="https://github.com/chiphuyen/aie-book">AI engineering resources</a></p>
+      </li>
+      <li class="end">
+        <h4>Move into the job</h4>
+        <ul><li>Add one useful AI feature to the product you already work on.</li><li>Show 2 or 3 live projects. Say what problem each one solves.</li><li>Move from developer to AI developer inside your company first, if you can.</li></ul>
+        <p><b>Job titles to search:</b> AI Engineer, Applied AI Engineer, GenAI Engineer, LLM Engineer.</p>
+      </li>
+    </ol>
+  </div>
+  <div role="tabpanel" id="model" aria-labelledby="t-model" hidden>
+    <h3 class="role">How to become a Model engineer</h3>
+    <ol class="road">
+      <li>
+        <h4>Maths and machine learning</h4>
+        <p class="easy">Learn how a machine learns from examples.</p>
+        <ul class="topics"><li>Linear algebra</li><li>Probability and statistics</li><li>Calculus basics</li><li>Training and test data</li><li>Classic machine learning</li></ul>
+        <p><b>Build:</b> A model that predicts something from real data.</p>
+        <p><b>Check yourself:</b> Can you explain why a model does well in training but fails on new data?</p>
+        <p class="see">Learn from: <a href="https://developers.google.com/machine-learning/crash-course">ML Crash Course</a>, <a href="https://d2l.ai/">Dive into Deep Learning</a></p>
+      </li>
+      <li>
+        <h4>Deep learning</h4>
+        <p class="easy">Learn neural networks, the idea behind modern AI.</p>
+        <ul class="topics"><li>Neural networks</li><li>Backpropagation (how it learns)</li><li>PyTorch</li><li>Optimisers</li><li>Reading loss curves</li></ul>
+        <p><b>Build:</b> An image or text classifier.</p>
+        <p><b>Check yourself:</b> Can you look at a training run and say what went wrong?</p>
+        <p class="see">Learn from: <a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a>, <a href="https://course.fast.ai/">Practical Deep Learning</a></p>
+      </li>
+      <li>
+        <h4>How language models work</h4>
+        <p class="easy">Open the box behind tools like ChatGPT.</p>
+        <ul class="topics"><li>Tokenisers</li><li>Attention</li><li>Transformers</li><li>Mixture of experts (MoE)</li><li>Text generation</li></ul>
+        <p><b>Build:</b> A tiny language model from scratch.</p>
+        <p><b>Check yourself:</b> Can you explain a transformer on a whiteboard?</p>
+        <p class="see">Learn from: <a href="https://github.com/rasbt/LLMs-from-scratch">LLMs from scratch</a>, <a href="https://cs336.stanford.edu/">Stanford CS336</a></p>
+      </li>
+      <li>
+        <h4>Data and evaluation</h4>
+        <p class="easy">Good data and an honest exam make a good model.</p>
+        <ul class="topics"><li>Data cleaning</li><li>Synthetic data</li><li>Benchmarks</li><li>Data leaks</li><li>Comparing models fairly</li></ul>
+        <p><b>Build:</b> A clean dataset and a test set for one task.</p>
+        <p><b>Check yourself:</b> Can you prove that a better score is real and not luck?</p>
+        <p class="see">Learn from: <a href="https://huggingface.co/spaces/OpenEvals/evaluation-guidebook">Evaluation guidebook</a></p>
+      </li>
+      <li>
+        <h4>Fine-tuning</h4>
+        <p class="easy">Coach a ready model to do one job better.</p>
+        <ul class="topics"><li>Supervised fine-tuning</li><li>LoRA and QLoRA</li><li>DPO (learning from preferences)</li><li>Reinforcement learning (GRPO)</li><li>Distillation</li></ul>
+        <p><b>Build:</b> A small open model tuned for one task.</p>
+        <p><b>Check yourself:</b> Can you say when fine-tuning is not worth it?</p>
+        <p class="see">Learn from: <a href="https://huggingface.co/learn/smol-course/unit0/1">smol course</a>, <a href="https://huggingface.co/docs/trl/index">TRL</a></p>
+      </li>
+      <li>
+        <h4>Training at scale</h4>
+        <p class="easy">Train bigger models on many GPUs.</p>
+        <ul class="topics"><li>GPU memory planning</li><li>Distributed training</li><li>Scaling laws</li><li>Reading research papers</li></ul>
+        <p><b>Build:</b> One paper result, repeated at small scale.</p>
+        <p><b>Check yourself:</b> Can you plan a training run before you pay for it?</p>
+        <p class="see">Learn from: <a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Ultra-Scale Playbook</a>, <a href="https://github.com/karpathy/nanochat">nanochat</a></p>
+      </li>
+      <li class="end">
+        <h4>Move into the job</h4>
+        <ul><li>Publish one small model with its data notes and honest results.</li><li>Contribute to an open-source AI project, or repeat a paper and share what you found.</li><li>Data scientist and machine learning engineer roles are the usual first step. Research roles often ask for a master's or PhD.</li></ul>
+        <p><b>Job titles to search:</b> Machine Learning Engineer, Research Engineer, Applied Scientist, LLM Training Engineer.</p>
+      </li>
+    </ol>
+  </div>
+  <div role="tabpanel" id="infra" aria-labelledby="t-infra" hidden>
+    <h3 class="role">How to become an AI infrastructure engineer</h3>
+    <ol class="road">
+      <li>
+        <h4>Systems basics</h4>
+        <p class="easy">Learn to run any program well before you run AI.</p>
+        <ul class="topics"><li>Linux</li><li>Networking</li><li>Docker</li><li>Cloud basics</li><li>Logs and metrics</li></ul>
+        <p><b>Build:</b> A small app running on a cloud server.</p>
+        <p><b>Check yourself:</b> Can you find out why a server is slow?</p>
+        <p class="see">Learn from: <a href="https://missing.csail.mit.edu/">The Missing Semester, by MIT</a>, <a href="https://docs.docker.com/get-started/">Docker guide</a></p>
+      </li>
+      <li>
+        <h4>Kubernetes and automation</h4>
+        <p class="easy">Run many programs on many computers, and recover from crashes.</p>
+        <ul class="topics"><li>Kubernetes</li><li>Infrastructure as code</li><li>CI/CD (automatic releases)</li><li>Monitoring</li><li>Reliability targets (SLOs)</li></ul>
+        <p><b>Build:</b> An app that recovers when a server fails.</p>
+        <p><b>Check yourself:</b> Can you rebuild your whole setup from code?</p>
+        <p class="see">Learn from: <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/">Kubernetes basics</a>, <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE book</a></p>
+      </li>
+      <li>
+        <h4>GPUs</h4>
+        <p class="easy">Learn the chip that most AI runs on.</p>
+        <ul class="topics"><li>How GPUs work</li><li>GPU memory</li><li>CUDA basics</li><li>Number formats (16, 8 and 4-bit)</li><li>GPUs on Kubernetes</li></ul>
+        <p><b>Build:</b> A sheet that estimates which GPU a model needs.</p>
+        <p><b>Check yourself:</b> Can you say how much memory a model will take?</p>
+        <p class="see">Learn from: <a href="https://jax-ml.github.io/scaling-book/">How to scale your model</a>, <a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/">GPUs on Kubernetes</a></p>
+      </li>
+      <li>
+        <h4>Serve AI models</h4>
+        <p class="easy">Make one AI answer many people quickly.</p>
+        <ul class="topics"><li>Inference with vLLM</li><li>Batching</li><li>KV cache (the AI's short-term notes)</li><li>Quantisation (smaller models)</li><li>Models split across GPUs</li></ul>
+        <p><b>Build:</b> An open model running on your own GPU server.</p>
+        <p><b>Check yourself:</b> Can you make it faster without making its answers worse?</p>
+        <p class="see">Learn from: <a href="https://docs.vllm.ai/en/latest/">vLLM documentation</a>, <a href="https://kipp.ly/transformer-inference-arithmetic/">Inference arithmetic</a></p>
+      </li>
+      <li>
+        <h4>Handle a crowd</h4>
+        <p class="easy">Grow when traffic grows, and shrink when it drops.</p>
+        <ul class="topics"><li>Autoscaling</li><li>Load balancing and routing</li><li>Rate limits</li><li>Safe model releases</li><li>Cost control</li></ul>
+        <p><b>Build:</b> Two model copies that share traffic.</p>
+        <p><b>Check yourself:</b> Can you keep it working when traffic jumps five times?</p>
+        <p class="see">Learn from: <a href="https://keda.sh/docs/latest/">KEDA autoscaling</a>, <a href="https://gateway-api-inference-extension.sigs.k8s.io/">Gateway API for AI</a></p>
+      </li>
+      <li>
+        <h4>Support model training</h4>
+        <p class="easy">Keep long and costly training jobs alive.</p>
+        <ul class="topics"><li>GPU clusters</li><li>Job scheduling</li><li>Fast storage and networks</li><li>Checkpoints and recovery</li><li>Capacity planning</li></ul>
+        <p><b>Build:</b> A training job that restarts after a crash.</p>
+        <p><b>Check yourself:</b> Can you explain where the GPU money goes?</p>
+        <p class="see">Learn from: <a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Ultra-Scale Playbook</a>, <a href="https://docs.pytorch.org/tutorials/beginner/ddp_series_intro.html">PyTorch distributed</a></p>
+      </li>
+      <li class="end">
+        <h4>Move into the job</h4>
+        <ul><li>Host one open model for your team and look after it.</li><li>Show a before and after: faster answers or a smaller bill.</li><li>DevOps, cloud and MLOps roles are the usual first step into this job.</li></ul>
+        <p><b>Job titles to search:</b> AI Infrastructure Engineer, MLOps Engineer, ML Platform Engineer, Inference Engineer.</p>
+      </li>
+    </ol>
+  </div>
+  <p class="note"><b>This is a map, not a certificate.</b> Finishing the list won't make you an AI engineer. Building real things with it, again and again, will take you there.</p>
+</section>
+
+<footer>
+  <p>Links checked on 29 December 2026. The study links are free to read. AI services and rented GPUs can cost money.</p>
+  <a class="go" href="https://www.instagram.com/iamshantanubose/">Follow for the next guide</a>
+</footer>
+</main>
+<script src="../noca/guide.js" type="module"></script>
+<script src="aijobs.js" type="module"></script>
+</body>
+</html>
