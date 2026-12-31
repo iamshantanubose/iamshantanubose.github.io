@@ -36,7 +36,7 @@ function fill(it) {
   sheet.replaceChildren(close, el('div', { className: 'top' }, media(it)), el('div', { className: 'body' },
     el('h2', { id: 'sheet-title', textContent: it.title }), el('p', { textContent: it.line }),
     el('div', { className: 'links' }, ...it.links.map((l, i) => el('a', { className: 'go' + (i ? ' alt' : ''), href: safe(l.url), textContent: l.label }))),
-    el('div', { className: 'quiet' }, it.reel ? el('a', { href: safe(it.reel), textContent: 'Watch the reel' }) : '', copy)));
+    el('div', { className: 'quiet' }, it.reel ? el('a', { href: safe(it.reel), textContent: it.reel.includes('/p/') ? 'See the post' : 'Watch the reel' }) : '', copy)));
 }
 
 // Not a modal: the channel bar above the guide has to stay tappable, so only the home page is switched off.
